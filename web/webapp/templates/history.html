@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>История партнеров</title>
+    <link rel='icon' href="{% static 'images/logo.png' %}">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.15/dist/css/uikit.min.css"/>
+</head>
+<body>
+<div class="uk-container uk-container-expand">
+    <h1>История реализации продукции {{partner.name}}</h1>
+    <a href="{% url 'main' %}">
+        <button class="uk-button uk-button-primary">Назад</button>
+    </a>
+    <div class="uk-card uk-card-default uk-card-body uk-margin-top">
+        <h3 class="uk-card-title">Список продаж</h3>
+            <table class="uk-table uk-table-striped uk-table-hover uk-table-divider">
+                <thead>
+                    <tr>
+                        <th>Продукт</th>
+                        <th>Кол-во продукта</th>
+                        <th>Дата продажи</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sale in sales %}
+                    <tr>
+                        <td>{{ sale.product.name }}</td>
+                        <td>{{ sale.amount_product }}</td>
+                        <td>{{ sale.date_sale }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+    </div>
+    </div>
+</body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/uikit/3.16.15/js/uikit.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/uikit@3.16.15/dist/js/uikit-icons.min.js"></script>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Напольные покрытия</title>
+    <link rel='icon' href="{% static 'images/logo.png' %}">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.15/dist/css/uikit.min.css"/>
+</head>
+<body>
+<header class="uk-margin">
+    <img src="{% static 'images/logo.png' %} " alt="Логотип" class="logo-image">
+    <button class="uk-button uk-button-primary" uk-toggle="target: #add-partner-modal">Добавить партнера</button>
+        <a href="{% url 'method' %}"><button class="uk-button uk-button-primary">Метод</button></a>
+            <div id="add-partner-modal" uk-modal>
+                <div class="uk-modal-dialog">
+                    <button class="uk-modal-close-default" type="button" uk-close></button>
+                    <div class="uk-modal-header"><h2 class="uk-modal-title">Добавить</h2></div>
+                    <form method="POST" action="{% url 'add_partner' %}">
+                        {% csrf_token %}
+                        <div class="uk-modal-body">
+                            <div class="uk-margin"><label>Тип партнера:</label><input class="uk-input" type="text" name="type" value="{{ partner.type }}"></div>
+                            <div class="uk-margin"><label>Название:</label><input class="uk-input" type="text" name="name" value="{{ partner.name }}"></div>
+                            <div class="uk-margin"><label>Директор:</label><input class="uk-input" type="text" name="director" value="{{ partner.director }}"></div>
+                            <div class="uk-margin"><label>Электронная почта:</label><input class="uk-input" type="text" name="mail" value="{{ partner.mail }}"></div>
+                            <div class="uk-margin"><label>Номер телефона:</label><input class="uk-input" type="text" name="phone_number" value="{{ partner.phone_number }}"></div>
+                            <div class="uk-margin"><label>Индекс:</label><input class="uk-input" type="text" name="index" value="{{ partner.address.index }}"></div>
+                            <div class="uk-margin"><label>Регион:</label><input class="uk-input" type="text" name="region" value="{{ partner.address.region }}"></div>
+                            <div class="uk-margin"><label>Город:</label><input class="uk-input" type="text" name="city" value="{{ partner.address.city }}"></div>
+                            <div class="uk-margin"><label>Улица:</label><input class="uk-input" type="text" name="street" value="{{ partner.address.street }}"></div>
+                            <div class="uk-margin"><label>Дом:</label><input class="uk-input" type="text" name="home" value="{{ partner.address.home }}"></div>
+                            <div class="uk-margin"><label>ИНН:</label><input class="uk-input" type="text" name="inn" value="{{ partner.inn }}"></div>
+                            <div class="uk-margin"><label>Рейтинг:</label><input class="uk-input" type="text" name="rating" value="{{ partner.rating }}"></div></div>
+                        <div class="uk-modal-footer uk-text-right">
+                            <button class="uk-button uk-button-default uk-modal-close" type="button">Отмена</button>
+                            <button class="uk-button uk-button-primary" type="submit">Сохранить</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+</header>
+    <div class="uk-container">
+        <h3>Список партнеров</h3>
+        <div class="uk-grid uk-grid-small" uk-grid>
+            {% for partner in partners %}
+            <div class="uk-width-1-1">
+                <div class="partner-card">
+                    <div class="partner-header"><span>{{partner.type}} | {{partner.name}}</span><span>{{ partner.discount }}%</span></div>
+                    <div class="partner-header">
+                        <span>{{ partner.director }}</span>
+                        <button class="uk-button-small uk-button-primary"  uk-toggle="target: #edit-{{ partner.id }}">Редактировать</button>
+                        <div id="edit-{{ partner.id }}" uk-modal>
+                            <div class="uk-modal-dialog">
+                                <button class="uk-modal-close-default" type="button" uk-close></button>
+                                <div class="uk-modal-header">
+                                    <h2 class="uk-modal-title">Редактировать</h2>
+                                </div>
+                                <form method="POST" action="{% url 'edit_partner' partner.id %}">
+                                    {% csrf_token %}
+                                    <div class="uk-modal-body">
+                                        <div class="uk-margin"><label>Тип партнера:</label><input class="uk-input" type="text" name="type" value="{{ partner.type }}"></div>
+                                        <div class="uk-margin"><label>Название:</label><input class="uk-input" type="text" name="name" value="{{ partner.name }}"></div>
+                                        <div class="uk-margin"><label>Директор:</label><input class="uk-input"  type="text" name="director" value="{{ partner.director }}"></div>
+                                        <div class="uk-margin"><label>Электронная почта:</label><input class="uk-input" type="text" name="mail" value="{{ partner.mail }}"></div>
+                                        <div class="uk-margin"><label>Номер телефона:</label><input class="uk-input" type="text" name="phone_number" value="{{ partner.phone_number }}"></div>
+                                        <div class="uk-margin"><label>Индекс:</label><input class="uk-input" type="text" name="index" value="{{ partner.address.index }}"></div>
+                                        <div class="uk-margin"><label>Регион:</label><input class="uk-input" type="text" name="region" value="{{ partner.address.region }}"></div>
+                                        <div class="uk-margin"><label>Город:</label><input class="uk-input" type="text" name="city" value="{{ partner.address.city }}"></div>
+                                        <div class="uk-margin"><label>Улица:</label><input class="uk-input" type="text" name="street" value="{{ partner.address.street }}"></div>
+                                        <div class="uk-margin"><label>Дом:</label><input class="uk-input" type="text" name="home" value="{{ partner.address.home }}"></div>
+                                        <div class="uk-margin"><label>ИНН:</label><input class="uk-input" type="text" name="inn" value="{{ partner.inn }}"></div>
+                                        <div class="uk-margin"><label>Рейтинг:</label><input class="uk-input" type="text" name="rating" value="{{ partner.rating }}"></div></div>
+                                    <div class="uk-modal-footer uk-text-right"><button class="uk-button uk-button-default uk-modal-close" type="button">Отмена</button>
+                                        <button class="uk-button uk-button-primary" type="submit">Сохранить</button></div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="partner-header"><span>{{ partner.phone_number }}</span>
+                        <a href="{% url 'history' partner.id %}"><button class="uk-button-small uk-button-primary">Продажи</button></a></div>
+                    <div>Рейтинг: {{partner.rating}}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/uikit/3.16.15/js/uikit.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/uikit@3.16.15/dist/js/uikit-icons.min.js"></script>
+</html>

@@ -1,0 +1,25 @@
+$mainColor: #67BA80;
+$mainDark: #508f63;
+$extraColor: #F4E8D3;
+button.uk-button.uk-button-primary:hover { background-color: $mainDark; color: black; }
+button.uk-button.uk-button-primary { background-color: $mainColor; color: black; }
+a.uk-button.uk-button-primary:hover { background-color: $mainDark; color: black; }
+a.uk-button.uk-button-primary { background-color: $mainColor; color: black; }
+a, .uk-link { color: $mainColor; }
+a:hover, .uk-link:hover, .uk-link-toggle:hover .uk-link { color: $mainColor; }
+button.uk-button-small { background-color: $mainColor; color: black; }
+button.uk-button-small:hover { background-color: $mainDark; color: black; }
+table.uk-table caption { background-color: $extraColor; }
+table.uk-table th { background-color: $extraColor; color: black; }
+.uk-card-default { tr { color: black; } }
+table.uk-table.uk-table-hover tr:hover { background-color: $extraColor; }
+.uk-modal-dialog .uk-input:focus {outline: none; border-color: $mainColor; }
+body { font-family: 'Segoe UI'; color: black; background-color: #f8f8f8; padding: 20px; }
+.logo-image { width: 42px; height: auto; }
+.partner-card { background-color: $extraColor; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+.partner-header { display: flex; justify-content: space-between; margin: 3px; }
+
+
+
+
+

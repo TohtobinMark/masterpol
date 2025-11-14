@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+{%load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расчет материалов</title>
+    <link rel='icon' href="{% static 'images/logo.png' %}">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.15/dist/css/uikit.min.css"/>
+</head>
+<body>
+<header class="uk-margin">
+    <a href="{% url 'main' %}"><button class="uk-button uk-button-primary">Назад</button></a>
+</header>
+    <div class="calculator-container">
+        <div class="uk-card uk-card-default uk-card-large uk-card-body">
+            <h1 class="uk-card-title uk-text-center">Расчет необходимого материала</h1>
+            <form method="POST" class="uk-form-stacked">
+                {% csrf_token %}
+                <div class="uk-grid-small" uk-grid>
+                    <div class="uk-width-1-2@s">
+                        <label class="uk-form-label" for="product_type_id"><span class="uk-text-bold">ID типа продукции</span></label>
+                        <div class="uk-form-controls">
+                            <input class="uk-input" type="number" id="product_type_id" name="product_type_id" min="1" required value="{{ form_data.product_type_id }}" placeholder="Например: 1">
+                        </div>
+                    </div>
+                    <div class="uk-width-1-2@s">
+                        <label class="uk-form-label" for="material_type_id"><span class="uk-text-bold">ID типа материала</span></label>
+                        <div class="uk-form-controls">
+                            <input class="uk-input" type="number" id="material_type_id" name="material_type_id" min="1" required value="{{ form_data.material_type_id }}" placeholder="Например: 1">
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-margin">
+                    <label class="uk-form-label" for="quantity_produced"><span class="uk-text-bold">Количество получаемой продукции</span></label>
+                    <div class="uk-form-controls">
+                        <input class="uk-input" type="number" id="quantity_produced" name="quantity_produced" min="1" required value="{{ form_data.quantity_produced }}"
+                               placeholder="Введите количество единиц продукции">
+                    </div>
+                </div>
+                <div class="uk-grid-small" uk-grid>
+                    <div class="uk-width-1-2@s">
+                        <label class="uk-form-label" for="parameter1"><span class="uk-text-bold">Параметр продукции 1</span></label>
+                        <div class="uk-form-controls">
+                            <input class="uk-input" type="number" id="parameter1" name="parameter1" step="0.01" min="0.01"
+                                   required value="{{ form_data.parameter1 }}" placeholder="Например: 1.5">
+                        </div>
+                    </div>
+
+                    <div class="uk-width-1-2@s">
+                        <label class="uk-form-label" for="parameter2">
+                            <span class="uk-text-bold">Параметр продукции 2</span>
+                        </label>
+                        <div class="uk-form-controls">
+                            <input class="uk-input" type="number" id="parameter2" name="parameter2" step="0.01" min="0.01"
+                                   required value="{{ form_data.parameter2 }}" placeholder="Например: 1.5">
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-margin-large-top">
+                    <button type="submit" class="uk-button uk-button-primary">Рассчитать материал</button>
+                </div>
+            </form>
+            {% if result %}
+                <div class="uk-margin-large-top">
+                    <div class="uk-alert {% if 'ошибка' in result or result == ' -1' %}result-error{% else %}result-success{% endif %}" uk-alert>
+                        <p class="uk-text-large">{{ result }}</p>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/uikit/3.16.15/js/uikit.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/uikit@3.16.15/dist/js/uikit-icons.min.js"></script>
+</body>
+</html>

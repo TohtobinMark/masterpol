@@ -1,0 +1,22 @@
+{
+  "dependencies": {
+    "less": "^4.4.2",
+    "uikit": "^3.24.2"
+  },
+  "devDependencies": {
+    "sass": "^1.94.0"
+  },
+    "scripts": {
+    "build-scss": "node build/scss",
+    "compile": "pnpm compile-less && pnpm compile-js",
+    "compile-js": "node build/build",
+    "compile-less": "pnpm icons && node build/less",
+    "compile-sass": "sass webapp/static/css/main.scss webapp/static/css/main.css",
+    "compile-rtl": "pnpm compile-less rtl",
+    "icons": "node build/icons",
+    "prefix": "node build/prefix",
+    "scope": "node build/scope",
+    "release": "node build/release",
+    "watch": "chokidar \"**/*.less\" --initial -i \"node_modules\" -c \"node build/less\""
+  }
+}
